@@ -20,10 +20,10 @@ role_v2:
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 6022fccf65523915134f38894fe5689849b2602f
+source-git-commit: a8f6d16fa3ca5d542e9416f97685ef28569adc65
 workflow-type: tm+mt
-source-wordcount: '829'
-ht-degree: 16%
+source-wordcount: '801'
+ht-degree: 15%
 ---
 
 # 컨텐츠 AI 검색 구성 요소 {#content-ai-search-component}
@@ -34,7 +34,7 @@ ht-degree: 16%
 
 ## 사용량 {#usage}
 
-콘텐츠 AI 검색 구성 요소를 통해 방문자는 페이지에서 직접 [콘텐츠 Source](https://experienceleague.adobe.com/ko/docs/experience-manager-content-ai/using/contentsources)을(를) 검색하고 선택적으로 AI가 생성한 결과 요약을 볼 수 있습니다. 표준 전체 텍스트/의미 체계 검색 상자와 AEM Content AI에서 제공하는 전환 가능한 **AI 생성 요약 표시** 패널을 결합합니다.
+콘텐츠 AI 검색 구성 요소를 통해 방문자는 페이지에서 직접 [콘텐츠 Source](https://experienceleague.adobe.com/en/docs/experience-manager-content-ai/using/contentsources)을(를) 검색하고 선택적으로 AI가 생성한 결과 요약을 볼 수 있습니다. 표준 전체 텍스트/의미 체계 검색 상자와 AEM Content AI에서 제공하는 전환 가능한 **AI 생성 요약 표시** 패널을 결합합니다.
 
 콘텐츠 작성자는 [편집 대화 상자](#edit-dialog)를 통해 검색, 검색 동작 및 생성 설정의 콘텐츠 범위를 정의할 수 있습니다. 템플릿 수준에서 사용할 수 있는 설정이 없으므로 디자인 대화 상자가 없습니다.
 
@@ -63,7 +63,7 @@ ht-degree: 16%
 
 ## 기술 세부 정보 {#technical-details}
 
-콘텐츠 AI 검색 구성 요소 [에 대한 최신 기술 설명서는 GitHub에서 확인할 수 있습니다.](https://adobe.com/go/aem_cmp_tech_ai_search_v2_kr)
+콘텐츠 AI 검색 구성 요소 [에 대한 최신 기술 설명서는 GitHub에서 확인할 수 있습니다.](https://adobe.com/go/aem_cmp_tech_ai_search_v2)
 
 핵심 구성 요소 개발에 대한 자세한 내용은 [핵심 구성 요소 개발자 설명서](/help/developing/overview.md)를 참조하십시오.
 
@@ -86,7 +86,7 @@ ht-degree: 16%
   * **CUSTOM** - AEM 자체 수집 파이프라인 외부에 등록된 소스
 * **콘텐츠 원본** - 이 구성 요소가 검색하는 콘텐츠 Source을 정의합니다.
   * 사용 가능한 항목은 이미 존재하고 **사용 가능**&#x200B;이며 **컨텐츠 Source 유형**&#x200B;에 설정된 유형과 일치하는 컨텐츠 소스와 일치합니다.
-  * 자세한 내용은 [콘텐츠 AI 소스 설정 및 관리](https://experienceleague.adobe.com/ko/docs/experience-manager-content-ai/using/contentsources) 문서를 참조하십시오.
+  * 자세한 내용은 [콘텐츠 AI 소스 설정 및 관리](https://experienceleague.adobe.com/en/docs/experience-manager-content-ai/using/contentsources) 문서를 참조하십시오.
 
 ### 검색 비헤이비어 탭 {#search-behavior}
 
@@ -102,13 +102,13 @@ ht-degree: 16%
 
 ### 생성 검색 탭 {#generative-search}
 
-편집 대화 상자의 ![생성 검색 탭](/help/assets/content-ai-search-edit-generative-search.png)
+편집 대화 상자의 ![생성 검색 탭](/help/assets/content-ai-search-edit-ai-search-mode.png)
 
-* **방문자에 대한 생성 요약 표시** - 선택하지 않으면 방문자가 AI 요약의 표시 여부를 변경할 수 없습니다.
+* **방문자에게 AI 모드 탭 표시** - 선택하지 않으면 탭 표시줄이 표시되지 않고 생성 검색 API가 호출되지 않습니다.
+  * 방문자에게는 일반 검색 결과 보기만 표시됩니다.
   * 기본값은 활성화되어 있습니다.
-* **기본적으로 생성 요약 표시** - 이 옵션은 AI 생성 요약에 대한 방문자 표시 토글 기본 상태를 제어합니다.
+* **AI 대답이 실패할 때 다시 시도 단추를 표시합니다** - AI 모드 탭에는 항상 실패 시 오류 메시지가 표시됩니다. 이 옵션은 다시 시도 단추가 이와 함께 표시되는 경우에만 제어합니다.
   * 기본값은 활성화되어 있습니다.
-* **GenSearch 오류 대체** - 검색 동작 또는 오류 방식을 정의합니다.
-  * **결과 전용(오류 숨기기)** - 오류가 있는 경우 오류 및 다시 시도 단추가 아닌 반환된 결과만 표시합니다. 이 값은 기본값입니다.
-  * **다시 시도할 때 오류 표시** - 오류가 있으면 다시 시도 단추로 오류를 표시합니다.
-  * **오류 메시지만 표시** - 오류가 있으면 오류 메시지만 표시하고 결과는 표시하지 않습니다.
+* **면책조항 텍스트** - 이 텍스트는 AI 모드 탭의 생성 요약 아래에 표시됩니다.
+  * 기본 면책조항을 사용하려면 비워 둡니다 (기본값).
+
